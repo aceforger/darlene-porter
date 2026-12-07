@@ -86,6 +86,8 @@ export default function Book() {
               {book.buyLink ? (
                 <a
                   href={book.buyLink}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="inline-block bg-navy text-parchment px-8 py-3 text-sm font-bold tracking-widest uppercase hover:bg-brass transition-colors"
                 >
                   Buy the Book
