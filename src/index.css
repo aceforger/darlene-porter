@@ -1,0 +1,85 @@
+@import "tailwindcss";
+@import url("https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Lora:ital,wght@0,400;0,600;1,400&display=swap");
+
+@theme {
+  /* Book Cover Colors */
+  --color-sky-light: #e2f0f9;
+  --color-sky-mid: #b5d5eb;
+  --color-navy: #1e2c7a;
+  --color-navy-dark: #101745;
+  --color-parchment: #fdfbf7;
+  --color-parchment-dark: #f2ebd9;
+  --color-brass: #b89762;
+
+  --color-ink: #1c1c1c;
+  --color-ink-light: #4a4a4a;
+
+  --font-display: "Playfair Display", Georgia, serif;
+  --font-serif: "Lora", Georgia, serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    font-family: var(--font-serif);
+    color: var(--color-ink);
+    background: var(--color-parchment);
+    line-height: 1.8;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    line-height: 1.15;
+    font-weight: 700;
+  }
+  ::selection {
+    background: var(--color-navy);
+    color: var(--color-sky-light);
+  }
+}
+
+/* Scroll Reveal */
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition:
+    opacity 1s ease,
+    transform 1s ease;
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Historical Book Shadow */
+.book-3d {
+  box-shadow:
+    15px 20px 40px rgba(30, 44, 122, 0.15),
+    -5px 0 15px rgba(0, 0, 0, 0.05);
+  transition:
+    transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1),
+    box-shadow 0.5s ease;
+}
+.book-3d:hover {
+  transform: translateY(-8px) rotate(-1deg) scale(1.02);
+  box-shadow:
+    20px 30px 50px rgba(30, 44, 122, 0.25),
+    -5px 0 15px rgba(0, 0, 0, 0.05);
+}
+
+/* Add this to the bottom of your index.css */
+.texture-overlay {
+  position: absolute;
+  inset: 0;
+  background-image: url("https://www.transparenttextures.com/patterns/old-map.png");
+  opacity: 0.04;
+  mix-blend-mode: multiply;
+  pointer-events: none;
+  z-index: 0;
+}
